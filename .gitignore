@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+
+# Vercel
+.vercel/
+
+# Testing & caches
+coverage/
+*.tsbuildinfo
+.DS_Store
+
+# Superpowers scratch workspace
+.superpowers/
