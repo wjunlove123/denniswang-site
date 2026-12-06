@@ -161,10 +161,11 @@ export function estimateReadingMinutes(plainText: string): number {
 }
 
 function getLanguageFromCodeElement(codeElement: Element): string {
-  const classNames = Array.isArray(codeElement.properties?.className)
-    ? codeElement.properties.className
-    : typeof codeElement.properties?.className === 'string'
-      ? codeElement.properties.className.split(/\s+/)
+  const rawClass: unknown = codeElement.properties?.className;
+  const classNames: unknown[] = Array.isArray(rawClass)
+    ? rawClass
+    : typeof rawClass === 'string'
+      ? rawClass.split(/\s+/)
       : [];
 
   for (const item of classNames) {
@@ -286,7 +287,7 @@ export async function renderMarkdown(
           node.properties = {
             ...node.properties,
             href: safeHref,
-            ...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {}),
+            ...(isExternal ? { target: '_blank', rel: ['noopener', 'noreferrer'] } : {}),
           };
           return;
         }
