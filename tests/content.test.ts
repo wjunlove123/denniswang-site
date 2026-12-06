@@ -46,6 +46,20 @@ describe('Task 3: content loader and collection index', () => {
     );
     await expect(getAllArticles(root)).rejects.toThrow(/date/i);
 
+    const unquotedBadRoot = makeTempContent();
+    writeFileSync(
+      join(unquotedBadRoot, 'notes', '2026-02-30-unquoted.md'),
+      '---\ntitle: 未加引号的非法日期\ndate: 2026-02-30\n---\n\n正文。\n',
+    );
+    await expect(getAllArticles(unquotedBadRoot)).rejects.toThrow(/date/i);
+
+    const timestampRoot = makeTempContent();
+    writeFileSync(
+      join(timestampRoot, 'notes', '2026-11-01-offset.md'),
+      '---\ntitle: 带时区时间戳\ndate: 2026-11-01T01:00:00+08:00\n---\n\n正文。\n',
+    );
+    await expect(getAllArticles(timestampRoot)).rejects.toThrow(/date/i);
+
     const missingTitleRoot = makeTempContent();
     writeFileSync(
       join(missingTitleRoot, 'notes', 'no-title.md'),

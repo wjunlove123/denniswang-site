@@ -75,15 +75,28 @@ describe('Task 2: markdown pipeline', () => {
     expect(autoCover.html).not.toContain('2026-11-01-cover.webp');
     expect(autoCover.html).toContain('2026-11-01-chaos.webp');
 
-    const withExplicit = await renderMarkdown(source, {
+    const withExplicitDifferent = await renderMarkdown(source, {
       explicitCover: { src: '/assets/server-corridor.png', alt: '机房' },
     });
-    expect(withExplicit.cover).toEqual({
+    expect(withExplicitDifferent.cover).toEqual({
       src: '/assets/server-corridor.png',
       alt: '机房',
     });
-    expect(withExplicit.html).toContain('2026-11-01-cover.webp');
-    expect(withExplicit.html).toContain('2026-11-01-chaos.webp');
+    expect(withExplicitDifferent.html).toContain('2026-11-01-cover.webp');
+    expect(withExplicitDifferent.html).toContain('2026-11-01-chaos.webp');
+
+    const withExplicitSame = await renderMarkdown(source, {
+      explicitCover: {
+        src: '/assets/sre-daily/2026-11-01-cover.webp',
+        alt: '显式相同封面',
+      },
+    });
+    expect(withExplicitSame.cover).toEqual({
+      src: '/assets/sre-daily/2026-11-01-cover.webp',
+      alt: '显式相同封面',
+    });
+    expect(withExplicitSame.html).not.toContain('2026-11-01-cover.webp');
+    expect(withExplicitSame.html).toContain('2026-11-01-chaos.webp');
   });
 
   it('renders GFM tables, lists, task lists, Shiki highlighted blocks, and TOC cleanly', async () => {

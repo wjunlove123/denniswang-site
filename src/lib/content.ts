@@ -44,12 +44,22 @@ function defaultCategory(collection: Collection): string {
   return collection === 'daily' ? 'SRE 开源日报' : '技术笔记';
 }
 
-function parseValidDate(raw: unknown, filePath: string): string {
+function parseValidDate(raw: unknown, rawMatter: string, filePath: string): string {
   if (raw instanceof Date) {
     if (Number.isNaN(raw.getTime())) {
       throw new Error(`Invalid date in ${filePath}`);
     }
-    return raw.toISOString().slice(0, 10);
+    const rawScalar = /^date:[ \t]*([^\r\n#]+?)(?:[ \t]+#.*)?$/m
+      .exec(rawMatter)?.[1]
+      ?.trim();
+    if (!rawScalar || !DATE_RE.test(rawScalar)) {
+      throw new Error(`Invalid date format "${rawScalar ?? ''}" in ${filePath}`);
+    }
+    const isoDate = raw.toISOString().slice(0, 10);
+    if (rawScalar !== isoDate) {
+      throw new Error(`Invalid calendar date "${rawScalar}" in ${filePath}`);
+    }
+    return rawScalar;
   }
   if (typeof raw !== 'string') {
     throw new Error(`Missing or invalid date in ${filePath}`);
@@ -120,7 +130,7 @@ async function readCollection(
       throw new Error(`Title exceeds 160 characters in ${filePath}`);
     }
 
-    const date = parseValidDate(data.date, filePath);
+    const date = parseValidDate(data.date, parsed.matter, filePath);
 
     const rawSlug =
       typeof data.slug === 'string' && data.slug.trim()

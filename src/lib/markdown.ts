@@ -246,18 +246,22 @@ export async function renderMarkdown(
     .use(remarkParse)
     .use(remarkGfm)
     .use(() => (tree: MdastRoot) => {
-      if (cover || !tree.children.length) return;
+      if (!tree.children.length) return;
       const first = tree.children[0];
       if (first.type !== 'paragraph' || first.children.length !== 1) return;
       const child = first.children[0];
       if (child.type !== 'image') return;
       const validSrc = sanitizeUrl(child.url, 'image');
       if (!validSrc) return;
-      cover = {
-        src: validSrc,
-        alt: child.alt ?? '',
-      };
-      tree.children.shift();
+      if (!cover) {
+        cover = {
+          src: validSrc,
+          alt: child.alt ?? '',
+        };
+        tree.children.shift();
+      } else if (validSrc === cover.src) {
+        tree.children.shift();
+      }
     })
     .use(remarkRehype, { allowDangerousHtml: false })
     .use(() => async (tree: HastRoot) => {
