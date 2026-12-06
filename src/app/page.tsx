@@ -89,16 +89,17 @@ export default async function HomePage() {
               </span>{' '}
               {siteMeta.heroEyebrow}
             </p>
-            <h1 id="hero-title" lang="en">
-              <span>{siteMeta.heroTitle}</span>
-              <span className="hero-period">.</span>
+            <h1 id="hero-title" className="hero-title">
+              <span>{siteMeta.heroTitleLines[0]}</span>
+              <br />
+              <span>
+                {siteMeta.heroTitleLines[1]}
+                <span className="hero-period">。</span>
+              </span>
             </h1>
-            <div className="hero-baseline">
-              <p className="hero-statement">{siteMeta.heroStatement}</p>
-              <p className="hero-role" lang="en">
-                {siteMeta.heroRole}
-              </p>
-            </div>
+            <p className="hero-role" lang="en">
+              {siteMeta.heroRole}
+            </p>
           </div>
           <div className="hero-bottom">
             <a className="scroll-link" href="#services">

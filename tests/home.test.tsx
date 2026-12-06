@@ -15,7 +15,10 @@ describe('Task 4: 6-chapter SRE + AI homepage and 404 page', () => {
     expect(html).toContain('id="contact"');
 
     expect(html).toContain('SRE &amp; AI ENGINEERING');
-    expect(html).toContain('让系统从容运行，让 AI 真正落地。');
+    expect(html).toContain('让系统从容运行，');
+    expect(html).toContain('让 AI 真正落地<span class="hero-period">。</span>');
+    expect(html).not.toContain('>DENNIS<');
+    expect(html).not.toContain('hero-statement');
 
     expect(html).toContain('故障排查');
     expect(html).toContain('运维自动化');
