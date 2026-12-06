@@ -1,4 +1,4 @@
-import { existsSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { cases, chapters, notePlaceholders, profile, services } from '@/data/site';
@@ -39,6 +39,31 @@ describe('Task 1: scaffold, site config, assets, and migrated daily article', ()
       if (!relPath.endsWith('.gitkeep')) {
         expect(statSync(absPath).size, `Empty ${relPath}`).toBeGreaterThan(0);
       }
+    }
+  });
+
+  it('provides bilingual README.md and README.en.md linking to each other and documenting core commands', () => {
+    const zhPath = resolve(root, 'README.md');
+    const enPath = resolve(root, 'README.en.md');
+    expect(existsSync(zhPath), 'Missing README.md').toBe(true);
+    expect(existsSync(enPath), 'Missing README.en.md').toBe(true);
+
+    const zh = readFileSync(zhPath, 'utf8');
+    const en = readFileSync(enPath, 'utf8');
+
+    expect(zh).toContain('[English](README.en.md)');
+    expect(en).toContain('[中文](README.md)');
+
+    for (const token of [
+      'https://denniswang-site.vercel.app',
+      'content/daily',
+      'content/notes',
+      'npm run dev',
+      'npm test',
+      'npm run build',
+    ]) {
+      expect(zh).toContain(token);
+      expect(en).toContain(token);
     }
   });
 });
