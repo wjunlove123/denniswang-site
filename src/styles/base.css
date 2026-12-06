@@ -116,19 +116,23 @@ p {
   color: var(--white);
 }
 
-.cms-brand {
-  display: flex;
+.brand-monogram {
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  font-size: 18px;
-  min-height: 44px;
+  gap: 2px;
+  font: 500 13px/1 var(--mono);
+  letter-spacing: 0.14em;
+  color: var(--accent);
 }
 
-.cms-brand span {
-  font-size: 30px;
-  font-weight: 600;
-  color: var(--accent);
-  letter-spacing: -2px;
+.brand-bracket {
+  opacity: 0.55;
+}
+
+.cms-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .cms-header nav {
@@ -188,10 +192,6 @@ p {
   .cms-header {
     height: 68px;
     padding: 0 22px;
-  }
-
-  .cms-brand {
-    font-size: 16px;
   }
 
   .cms-header nav {

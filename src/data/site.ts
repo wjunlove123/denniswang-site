@@ -43,6 +43,7 @@ export const siteMeta = {
   description:
     'Dennis，专注 SRE 与 AI 工程。关注故障排查、运维自动化、稳定性提升与 AI 工程实践，记录系统与智能背后的取舍。',
   headerRole: 'SRE & AI ENGINEERING',
+  brandMark: 'DW',
   heroTitleLines: ['让系统从容运行，', '让 AI 真正落地'] as const,
   heroEyebrow: '系统与智能背后，总有人在。',
   heroRole: 'SRE / AI ENGINEERING / AUTOMATION',

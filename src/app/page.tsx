@@ -47,10 +47,11 @@ export default async function HomePage() {
 
       <header className="site-header">
         <a className="wordmark" href="#home" aria-label={`${profile.name} 首页`}>
-          <span className="brand-symbol" aria-hidden="true">
-            d.
+          <span className="brand-monogram" aria-hidden="true">
+            <span className="brand-bracket">[</span>
+            <span>{siteMeta.brandMark}</span>
+            <span className="brand-bracket">]</span>
           </span>
-          <span>{profile.name}</span>
         </a>
         <span className="header-role" lang="en">
           {siteMeta.headerRole}

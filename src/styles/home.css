@@ -13,7 +13,7 @@
   height: 100px;
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 20px;
   padding: 0 var(--gutter);
   z-index: 10;
   color: var(--white);
@@ -30,30 +30,21 @@
   border-bottom: 1px solid var(--rule);
 }
 
-.wordmark {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-  font-size: 19px;
-  font-weight: 500;
+.site-header.is-light.scrolled .brand-monogram {
+  color: #80623a;
 }
 
-.brand-symbol {
-  width: 30px;
-  height: 34px;
-  font-size: 34px;
-  font-weight: 600;
-  line-height: 0.85;
-  letter-spacing: -3px;
-  color: var(--accent);
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .header-role {
   font: 10px var(--mono);
   letter-spacing: 1.1px;
   opacity: 0.65;
-  padding-top: 3px;
+  padding-top: 0;
 }
 
 .header-contact {
@@ -795,15 +786,9 @@ body.on-light .chapter-nav .is-current b {
     gap: 12px;
   }
 
-  .wordmark {
-    font-size: 16px;
-    gap: 8px;
-  }
-
-  .brand-symbol {
-    font-size: 29px;
-    width: 25px;
-    height: 29px;
+  .brand-monogram {
+    font-size: 12px;
+    letter-spacing: 0.12em;
   }
 
   .header-role {

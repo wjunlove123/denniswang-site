@@ -63,9 +63,12 @@ export function ArticleReaderView({ article }: { article: ArticleDetail }) {
       </a>
 
       <header className="cms-header">
-        <Link className="cms-brand" href="/">
-          <span>d.</span>
-          {profile.name}
+        <Link className="cms-brand" href="/" aria-label={`${profile.name} 首页`}>
+          <span className="brand-monogram" aria-hidden="true">
+            <span className="brand-bracket">[</span>
+            <span>{siteMeta.brandMark}</span>
+            <span className="brand-bracket">]</span>
+          </span>
         </Link>
         <nav aria-label="文章导航">
           <Link href="/#opensource">开源日报 ↗</Link>

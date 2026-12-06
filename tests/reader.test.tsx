@@ -33,6 +33,9 @@ describe('Task 5: SSG article reading page', () => {
     expect(coverIndex).toBeGreaterThan(-1);
     expect(h1Index).toBeGreaterThan(coverIndex);
 
+    expect(html).toContain('class="brand-monogram"');
+    expect(html).toContain('>DW<');
+    expect(html).not.toContain('>d.<');
     expect(html).toContain('SRE 开源日报 · 2026/11/01 · 约');
     expect(html).not.toContain('class="reading-excerpt"');
     expect(html).toContain('class="toc-desktop"');

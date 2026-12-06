@@ -14,6 +14,11 @@ describe('Task 4: 6-chapter SRE + AI homepage and 404 page', () => {
     expect(html).toContain('id="notes"');
     expect(html).toContain('id="contact"');
 
+    expect(html).toContain('aria-label="Dennis 首页"');
+    expect(html).toContain('class="brand-monogram"');
+    expect(html).toContain('>DW<');
+    expect(html).not.toContain('>d.<');
+    expect(html).not.toContain('brand-symbol');
     expect(html).toContain('SRE &amp; AI ENGINEERING');
     expect(html).toContain('让系统从容运行，');
     expect(html).toContain('让 AI 真正落地<span class="hero-period">。</span>');
@@ -43,6 +48,9 @@ describe('Task 4: 6-chapter SRE + AI homepage and 404 page', () => {
 
   it('renders a warm minimalist 404 page with home link', () => {
     const html = renderToStaticMarkup(<NotFound />);
+    expect(html).toContain('class="brand-monogram"');
+    expect(html).toContain('>DW<');
+    expect(html).not.toContain('>d.<');
     expect(html).toContain('404');
     expect(html).toContain('href="/"');
     expect(html).toContain('返回首页');
