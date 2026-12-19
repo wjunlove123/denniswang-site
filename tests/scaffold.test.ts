@@ -42,6 +42,27 @@ describe('Task 1: scaffold, site config, assets, and migrated daily article', ()
     }
   });
 
+  it('includes bespoke risograph illustrations and black-red favicon', () => {
+    const risoAssets = [
+      'public/assets/riso/hero-desk-lamp.png',
+      'public/assets/riso/spot-services.png',
+      'public/assets/riso/spot-practice.png',
+      'public/assets/riso/spot-opensource.png',
+      'public/assets/riso/spot-notes.png',
+      'public/assets/riso/spot-contact.png',
+    ];
+
+    for (const relPath of risoAssets) {
+      const absPath = resolve(root, relPath);
+      expect(existsSync(absPath), `Missing ${relPath}`).toBe(true);
+      expect(statSync(absPath).size, `Empty ${relPath}`).toBeGreaterThan(0);
+    }
+
+    const favicon = readFileSync(resolve(root, 'public/assets/favicon.svg'), 'utf8');
+    expect(favicon).toContain('#161415');
+    expect(favicon).toContain('#d92626');
+  });
+
   it('provides bilingual README.md and README.en.md linking to each other and documenting core commands', () => {
     const zhPath = resolve(root, 'README.md');
     const enPath = resolve(root, 'README.en.md');
