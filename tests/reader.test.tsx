@@ -37,6 +37,8 @@ describe('Task 5: SSG article reading page', () => {
     expect(html).toContain('>DW<');
     expect(html).not.toContain('>d.<');
     expect(html).toContain('SRE 开源日报 · 2026/11/01 · 约');
+    expect(html).toContain('认知笔记 ↗');
+    expect(html).not.toContain('技术笔记');
     expect(html).not.toContain('class="reading-excerpt"');
     expect(html).toContain('class="toc-desktop"');
     expect(html).toContain('class="toc-mobile"');
@@ -50,7 +52,7 @@ describe('Task 5: SSG article reading page', () => {
       collection: 'notes',
       title: 'Agent 工具调用评估笔记',
       date: '2026-12-03',
-      category: '技术笔记',
+      category: '认知笔记',
       excerpt: '记录如何为告警分诊 Agent 建立可回归的评测集。',
       hasExplicitExcerpt: true,
       cover: null,

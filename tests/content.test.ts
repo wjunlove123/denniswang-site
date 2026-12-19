@@ -39,6 +39,7 @@ describe('Task 3: content loader and collection index', () => {
     );
     const ok = await getAllArticles(root);
     expect(ok.notes[0]?.date).toBe('2026-11-01');
+    expect(ok.notes[0]?.category).toBe('认知笔记');
 
     writeFileSync(
       join(root, 'notes', '2026-02-30-bad-date.md'),

@@ -286,7 +286,7 @@ export default async function HomePage() {
               <p className="section-index" lang="en">
                 05 / FIELD NOTES
               </p>
-              <h2 id="notes-title">技术笔记</h2>
+              <h2 id="notes-title">认知笔记</h2>
             </div>
             <p className="section-aside">写给自己，也分享给同行。</p>
           </div>

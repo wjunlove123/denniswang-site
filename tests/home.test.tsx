@@ -13,6 +13,8 @@ describe('Task 4: 6-chapter SRE + AI homepage and 404 page', () => {
     expect(html).toContain('id="practice"');
     expect(html).toContain('id="opensource"');
     expect(html).toContain('id="notes"');
+    expect(html).toContain('认知笔记');
+    expect(html).not.toContain('技术笔记');
     expect(html).toContain('id="contact"');
 
     expect(html).toContain('aria-label="Dennis 首页"');
@@ -61,5 +63,7 @@ describe('Task 4: 6-chapter SRE + AI homepage and 404 page', () => {
     expect(html).toContain('404');
     expect(html).toContain('href="/"');
     expect(html).toContain('返回首页');
+    expect(html).toContain('认知笔记 ↗');
+    expect(html).not.toContain('技术笔记');
   });
 });

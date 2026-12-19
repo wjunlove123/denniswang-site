@@ -14,7 +14,7 @@ export default function NotFound() {
         </Link>
         <nav aria-label="文章导航">
           <Link href="/#opensource">开源日报 ↗</Link>
-          <Link href="/#notes">技术笔记 ↗</Link>
+          <Link href="/#notes">认知笔记 ↗</Link>
         </nav>
       </header>
       <main className="reader-main message-page" id="main">

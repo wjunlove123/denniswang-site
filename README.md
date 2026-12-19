@@ -8,8 +8,8 @@ Dennis 的个人网站源码仓库，聚焦 **SRE 与 AI 工程**，使用 Next.
 
 ## 1. 站点定位与主要特性
 
-- **六章极简结构**：保留深灰绿（`#171b17`）、暖纸底色（`#eeeee6`）与琥珀点缀（`#d4ac78`），按「首页 / 我能做什么 / 实践 / 开源日报 / 技术笔记 / 联系」组织内容。
-- **Git + Markdown 驱动**：`content/daily/` 存放《SRE 开源日报》，`content/notes/` 存放《技术笔记》，提交推送即可重新构建发布。
+- **六章极简结构**：保留深灰绿（`#171b17`）、暖纸底色（`#eeeee6`）与琥珀点缀（`#d4ac78`），按「首页 / 我能做什么 / 实践 / 开源日报 / 认知笔记 / 联系」组织内容。
+- **Git + Markdown 驱动**：`content/daily/` 存放《SRE 开源日报》，`content/notes/` 存放《认知笔记》，提交推送即可重新构建发布。
 - **阅读体验与安全约束**：
   - 使用 `unified` / `remark-gfm` / `remark-rehype`（`allowDangerousHtml: false`）+ `shiki` 在构建期完成代码高亮与表格、列表渲染；
   - 自动采集 `h2` / `h3` 生成中文友好的目录（TOC），宽屏右侧吸顶展示、窄屏可折叠；
@@ -25,7 +25,7 @@ Dennis 的个人网站源码仓库，聚焦 **SRE 与 AI 工程**，使用 Next.
 ```text
 content/
   daily/             SRE 开源日报 Markdown 文章
-  notes/             技术笔记 Markdown 文章
+  notes/             认知笔记 Markdown 文章
 public/assets/       静态图标、首屏背景图与文章配图
 src/
   app/               Next.js App Router 页面（首页、/articles/[slug]、404）
@@ -46,7 +46,7 @@ tests/               内容校验、Markdown 安全渲染与页面结构测试
 ---
 title: "文章标题"
 date: "2026-12-06"
-category: "技术笔记"
+category: "认知笔记"
 excerpt: "可选摘要；缺省时由正文自动截取"
 cover: "/assets/example.webp"
 coverAlt: "题图说明"

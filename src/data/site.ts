@@ -64,7 +64,7 @@ export const chapters: ChapterNavItem[] = [
   { id: 'services', number: '02', label: '我能做什么' },
   { id: 'practice', number: '03', label: '实践' },
   { id: 'opensource', number: '04', label: '开源日报' },
-  { id: 'notes', number: '05', label: '笔记' },
+  { id: 'notes', number: '05', label: '认知笔记' },
   { id: 'contact', number: '06', label: '联系' },
 ];
 
