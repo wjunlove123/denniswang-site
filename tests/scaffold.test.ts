@@ -1,7 +1,17 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { cases, chapters, notePlaceholders, profile, services } from '@/data/site';
+import { RisoFilters } from '@/components/RisoFilters';
+import {
+  cases,
+  chapters,
+  notePlaceholders,
+  profile,
+  services,
+  sheetSections,
+} from '@/data/site';
 
 const root = process.cwd();
 
@@ -61,6 +71,29 @@ describe('Task 1: scaffold, site config, assets, and migrated daily article', ()
     const favicon = readFileSync(resolve(root, 'public/assets/favicon.svg'), 'utf8');
     expect(favicon).toContain('#161415');
     expect(favicon).toContain('#d92626');
+  });
+
+  it('defines 5 sheet sections with Roman numerals and valid spot illustration paths', () => {
+    expect(sheetSections).toHaveLength(5);
+    expect(sheetSections.map((s) => s.id)).toEqual([
+      'services',
+      'practice',
+      'opensource',
+      'notes',
+      'contact',
+    ]);
+    expect(sheetSections.map((s) => s.numeral)).toEqual(['i', 'ii', 'iii', 'iv', 'v']);
+
+    for (const section of sheetSections) {
+      expect(section.illustration.startsWith('/assets/riso/spot-')).toBe(true);
+      const absPath = resolve(root, `public${section.illustration}`);
+      expect(existsSync(absPath), `Missing ${section.illustration}`).toBe(true);
+      expect(section.tabLabel.length).toBeGreaterThan(0);
+    }
+
+    const filterHtml = renderToStaticMarkup(createElement(RisoFilters));
+    expect(filterHtml).toContain('id="riso-rough"');
+    expect(filterHtml).toContain('aria-hidden="true"');
   });
 
   it('provides bilingual README.md and README.en.md linking to each other and documenting core commands', () => {

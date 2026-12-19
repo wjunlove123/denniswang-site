@@ -33,6 +33,25 @@ export interface CaseItem {
   url?: string;
 }
 
+export type SheetSectionId =
+  | 'services'
+  | 'practice'
+  | 'opensource'
+  | 'notes'
+  | 'contact';
+
+export interface SheetSectionMeta {
+  id: SheetSectionId;
+  numeral: string;
+  label: string;
+  tabLabel: string;
+  indexLabel: string;
+  title: string;
+  lede: string;
+  illustration: string;
+  illustrationAlt: string;
+}
+
 export interface NotePlaceholder {
   title: string;
   state: string;
@@ -125,4 +144,62 @@ export const notePlaceholders: NotePlaceholder[] = [
   { title: '自动化手记', state: '整理中' },
   { title: '稳定性思考', state: '整理中' },
   { title: 'AI 工程手记', state: '整理中' },
+];
+
+export const sheetSections: SheetSectionMeta[] = [
+  {
+    id: 'services',
+    numeral: 'i',
+    label: '我能做什么',
+    tabLabel: '能力',
+    indexLabel: '02 / WHAT I DO',
+    title: '把复杂的问题，处理清楚。',
+    lede: '专注 SRE 与 AI 工程。关注故障背后的原因，也关注如何用自动化与 AI 让系统更从容。',
+    illustration: '/assets/riso/spot-services.png',
+    illustrationAlt: '孔版油印工程工具盘与流程节点插画',
+  },
+  {
+    id: 'practice',
+    numeral: 'ii',
+    label: '实践案例',
+    tabLabel: '实践',
+    indexLabel: '03 / IN PRACTICE',
+    title: '实践，留下记录。',
+    lede: '从问题出现，到系统恢复。记录过程，也记录取舍。',
+    illustration: '/assets/riso/spot-practice.png',
+    illustrationAlt: '孔版油印工程日志本与红灯状态插画',
+  },
+  {
+    id: 'opensource',
+    numeral: 'iii',
+    label: 'SRE 开源日报',
+    tabLabel: '日报',
+    indexLabel: '04 / OPEN SOURCE',
+    title: 'SRE 开源日报',
+    lede: '跟踪一线开源工程与 AIOps 工具演进。',
+    illustration: '/assets/riso/spot-opensource.png',
+    illustrationAlt: '孔版油印复古技术早报插画',
+  },
+  {
+    id: 'notes',
+    numeral: 'iv',
+    label: '技术笔记',
+    tabLabel: '笔记',
+    indexLabel: '05 / FIELD NOTES',
+    title: '技术笔记',
+    lede: '写给自己，也分享给同行。',
+    illustration: '/assets/riso/spot-notes.png',
+    illustrationAlt: '孔版油印网格手账与钢笔插画',
+  },
+  {
+    id: 'contact',
+    numeral: 'v',
+    label: '聊聊合作',
+    tabLabel: '联系',
+    indexLabel: '06 / LET’S CONNECT',
+    title: '聊聊你的系统。',
+    lede: '正在处理棘手的故障，想用自动化与 AI 减少重复操作，或让系统运行得更稳？欢迎交流。',
+    illustration: '/assets/riso/spot-contact.png',
+    illustrationAlt: '孔版油印电台信箱、咖啡杯与纸飞机插画',
+  },
 ];
