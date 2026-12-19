@@ -8,7 +8,7 @@ export function HomeScrollController() {
       document.querySelectorAll<HTMLAnchorElement>('.chapter-nav a'),
     );
     const header = document.querySelector<HTMLElement>('.site-header');
-    const scene = document.querySelector<HTMLElement>('.hero-photo');
+    const heroIllo = document.querySelector<HTMLElement>('.hero-illo-wrap');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let rafId = 0;
 
@@ -46,12 +46,13 @@ export function HomeScrollController() {
         header.classList.toggle('scrolled', window.scrollY > 40);
       }
 
-      if (scene) {
-        if (!reducedMotion.matches && window.scrollY < window.innerHeight * 1.3) {
+      if (heroIllo) {
+        const sheetOpen = document.body.dataset.sheetOpen === 'true';
+        if (!reducedMotion.matches && !sheetOpen && window.scrollY < window.innerHeight * 1.2) {
           const progress = Math.min(window.scrollY / window.innerHeight, 1);
-          scene.style.transform = `scale(${1 + progress * 0.1}) translateY(${progress * 5}%)`;
+          heroIllo.style.transform = `translateY(${progress * 26}px) scale(${1 + progress * 0.03})`;
         } else {
-          scene.style.transform = '';
+          heroIllo.style.transform = '';
         }
       }
     };

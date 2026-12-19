@@ -23,9 +23,7 @@ export function ArticleEntry({ entry }: { entry: ArticleSummary }) {
   return (
     <article className="note-entry">
       <Link className="note-title-link" href={`/articles/${entry.slug}`}>
-        <span className="note-meta" aria-hidden="true">
-          {metaText}
-        </span>
+        <span className="note-meta">{metaText}</span>
         <div className="note-main">
           <h3 className="entry-title">{entry.title}</h3>
           {entry.excerpt ? <p className="note-summary">{entry.excerpt}</p> : null}

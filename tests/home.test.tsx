@@ -44,6 +44,15 @@ describe('Task 4: 6-chapter SRE + AI homepage and 404 page', () => {
 
     expect(html).toContain('href="https://github.com/wjunlove123"');
     expect(html).not.toContain('mailto:');
+
+    expect(html).toContain('id="riso-rough"');
+    expect(html).toContain('/assets/riso/hero-desk-lamp.png');
+    expect(html.match(/class="hero-index-btn/g) ?? []).toHaveLength(5);
+    expect(html).not.toContain('role="dialog"');
+
+    for (const id of ['home', 'services', 'practice', 'opensource', 'notes', 'contact']) {
+      expect(html.match(new RegExp(`id="${id}"`, 'g')) ?? [], `Expected unique id="${id}"`).toHaveLength(1);
+    }
   });
 
   it('renders a warm minimalist 404 page with home link', () => {
