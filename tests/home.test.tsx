@@ -57,6 +57,7 @@ describe('Task 4: 6-chapter SRE + AI homepage and 404 page', () => {
 
   it('renders a warm minimalist 404 page with home link', () => {
     const html = renderToStaticMarkup(<NotFound />);
+    expect(html).toContain('id="riso-rough"');
     expect(html).toContain('class="brand-monogram"');
     expect(html).toContain('>DW<');
     expect(html).not.toContain('>d.<');

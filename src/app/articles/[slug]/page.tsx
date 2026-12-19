@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { RisoFilters } from '@/components/RisoFilters';
 import { profile, siteMeta } from '@/data/site';
 import {
   getAllArticles,
@@ -57,7 +58,8 @@ export function ArticleReaderView({ article }: { article: ArticleDetail }) {
   const formattedDate = article.date.replaceAll('-', '/');
 
   return (
-    <div className="reader-shell">
+    <div className="reader-shell riso-grain-paper">
+      <RisoFilters />
       <a className="skip-link" href="#main">
         跳至主要内容
       </a>
@@ -75,13 +77,14 @@ export function ArticleReaderView({ article }: { article: ArticleDetail }) {
           <Link href="/#notes">技术笔记 ↗</Link>
         </nav>
       </header>
+      <div className="riso-rule riso-rule--dark" aria-hidden="true" />
 
       <main
         className={hasToc ? 'reader-main reader-main--with-toc' : 'reader-main'}
         id="main"
       >
         <div className="reader-top">
-          <Link href={isDaily ? '/#opensource' : '/#notes'}>
+          <Link className="riso-link" href={isDaily ? '/#opensource' : '/#notes'}>
             ← {isDaily ? '所有日报' : '所有笔记'}
           </Link>
         </div>

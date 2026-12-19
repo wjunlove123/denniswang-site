@@ -34,6 +34,7 @@ describe('Task 5: SSG article reading page', () => {
     expect(h1Index).toBeGreaterThan(coverIndex);
 
     expect(html).toContain('class="brand-monogram"');
+    expect(html).toContain('id="riso-rough"');
     expect(html).toContain('>DW<');
     expect(html).not.toContain('>d.<');
     expect(html).toContain('SRE 开源日报 · 2026/11/01 · 约');
@@ -72,6 +73,7 @@ describe('Task 5: SSG article reading page', () => {
     };
 
     const html = renderToStaticMarkup(<ArticleReaderView article={baseNote} />);
+    expect(html).toContain('id="riso-rough"');
     expect(html).toContain('class="reading-excerpt"');
     expect(html).toContain('记录如何为告警分诊 Agent 建立可回归的评测集。');
     expect(html).not.toContain('class="toc-desktop"');
