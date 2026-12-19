@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import NotFound from '@/app/not-found';
 import HomePage from '@/app/page';
+import { getAllArticles } from '@/lib/content';
 
 describe('Task 4: 6-chapter SRE + AI homepage and 404 page', () => {
   it('renders all 6 chapters, 4 services, RiskHub case, migrated daily article, placeholders, and GitHub link', async () => {
@@ -38,9 +39,15 @@ describe('Task 4: 6-chapter SRE + AI homepage and 404 page', () => {
     expect(html).not.toContain('正在加载文章');
     expect(html).not.toContain('/admin');
 
-    expect(html).toContain('排障记录');
-    expect(html).toContain('AI 工程手记');
-    expect(html).toContain('整理中');
+    const { notes } = await getAllArticles();
+    if (notes.length === 0) {
+      expect(html).toContain('排障记录');
+      expect(html).toContain('AI 工程手记');
+      expect(html).toContain('整理中');
+    } else {
+      expect(html).toContain(`/articles/${notes[0]!.slug}`);
+      expect(html).toContain(notes[0]!.title);
+    }
 
     expect(html).toContain('href="https://github.com/wjunlove123"');
     expect(html).not.toContain('mailto:');
