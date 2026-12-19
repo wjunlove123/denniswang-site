@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { HomeSheetShell } from '@/components/HomeSheetShell';
 import type { ArticleSummary } from '@/lib/content';
+import { getNextTrapFocusTarget } from '@/lib/focusTrap';
 import { isValidSheetId, parseSheetHash, toSheetHash } from '@/lib/sheetHash';
 
 const sampleDaily: ArticleSummary[] = [
@@ -77,5 +78,25 @@ describe('Task 4: sheet hash helper and hero full-screen paper sheet shell', () 
 
     expect(html).not.toContain('id="practice"');
     expect(html).not.toContain('id="case-list"');
+  });
+
+  it('computes Tab / Shift+Tab focus wrap targets strictly inside the sheet dialog', () => {
+    const first = { name: 'first' };
+    const middle = { name: 'middle' };
+    const last = { name: 'last' };
+    const outside = { name: 'outside' };
+    const list = [first, middle, last];
+
+    expect(getNextTrapFocusTarget(list, last, false)).toBe(first);
+    expect(getNextTrapFocusTarget(list, first, true)).toBe(last);
+    expect(getNextTrapFocusTarget(list, middle, false)).toBeNull();
+    expect(getNextTrapFocusTarget(list, middle, true)).toBeNull();
+    expect(getNextTrapFocusTarget(list, first, false)).toBeNull();
+    expect(getNextTrapFocusTarget(list, last, true)).toBeNull();
+    expect(getNextTrapFocusTarget(list, outside, false)).toBe(first);
+    expect(getNextTrapFocusTarget(list, outside, true)).toBe(last);
+    expect(getNextTrapFocusTarget(list, null, false)).toBe(first);
+    expect(getNextTrapFocusTarget(list, null, true)).toBe(last);
+    expect(getNextTrapFocusTarget([], first, false)).toBeNull();
   });
 });

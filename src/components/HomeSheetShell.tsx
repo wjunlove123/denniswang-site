@@ -9,7 +9,11 @@ import {
   type SheetSectionId,
 } from '@/data/site';
 import type { ArticleSummary } from '@/lib/content';
+import { getNextTrapFocusTarget } from '@/lib/focusTrap';
 import { parseSheetHash, toSheetHash } from '@/lib/sheetHash';
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), summary, input:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export interface HomeSheetShellProps {
   daily: ArticleSummary[];
@@ -26,9 +30,11 @@ export function HomeSheetShell({
     initialSheet,
   );
   const [litIndex, setLitIndex] = useState<SheetSectionId>('services');
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const triggerRefs = useRef<Partial<Record<SheetSectionId, HTMLButtonElement | null>>>({});
   const lastTriggerRef = useRef<SheetSectionId | null>(initialSheet);
+  const isOpen = activeSheet !== null;
 
   const openSheet = useCallback((id: SheetSectionId) => {
     lastTriggerRef.current = id;
@@ -90,7 +96,7 @@ export function HomeSheetShell({
   }, []);
 
   useEffect(() => {
-    if (!activeSheet) {
+    if (!isOpen) {
       delete document.body.dataset.sheetOpen;
       document.body.style.overflow = '';
       return;
@@ -100,6 +106,22 @@ export function HomeSheetShell({
     document.body.dataset.sheetOpen = 'true';
     document.body.style.overflow = 'hidden';
 
+    const occluded = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        '.site-header, .chapter-nav, .chapter',
+      ),
+    );
+    const savedState = occluded.map((el) => ({
+      el,
+      inert: el.inert,
+      ariaHidden: el.getAttribute('aria-hidden'),
+    }));
+
+    for (const el of occluded) {
+      el.inert = true;
+      el.setAttribute('aria-hidden', 'true');
+    }
+
     const focusTimer = window.requestAnimationFrame(() => {
       closeButtonRef.current?.focus();
     });
@@ -108,6 +130,22 @@ export function HomeSheetShell({
       if (event.key === 'Escape') {
         event.preventDefault();
         closeSheet();
+        return;
+      }
+
+      if (event.key === 'Tab' && dialogRef.current) {
+        const focusables = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+        ).filter((el) => el.getClientRects().length > 0);
+        const next = getNextTrapFocusTarget(
+          focusables,
+          document.activeElement as HTMLElement | null,
+          event.shiftKey,
+        );
+        if (next) {
+          event.preventDefault();
+          next.focus();
+        }
       }
     };
 
@@ -115,10 +153,18 @@ export function HomeSheetShell({
     return () => {
       window.cancelAnimationFrame(focusTimer);
       window.removeEventListener('keydown', handleKeyDown);
+      for (const item of savedState) {
+        item.el.inert = item.inert;
+        if (item.ariaHidden === null) {
+          item.el.removeAttribute('aria-hidden');
+        } else {
+          item.el.setAttribute('aria-hidden', item.ariaHidden);
+        }
+      }
       delete document.body.dataset.sheetOpen;
       document.body.style.overflow = previousOverflow;
     };
-  }, [activeSheet, closeSheet]);
+  }, [isOpen, closeSheet]);
 
   const activeMeta = activeSheet
     ? sheetSections.find((item) => item.id === activeSheet) ?? null
@@ -219,6 +265,7 @@ export function HomeSheetShell({
 
       {activeSheet && activeMeta ? (
         <div
+          ref={dialogRef}
           className="sheet-overlay riso-grain-paper"
           role="dialog"
           aria-modal="true"
