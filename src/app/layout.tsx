@@ -33,7 +33,6 @@ export default function RootLayout({
           href="https://fonts.gstatic.com"
           crossOrigin="anonymous"
         />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link rel="stylesheet" href={GOOGLE_FONTS_URL} />
       </head>
       <body>{children}</body>

@@ -132,10 +132,11 @@ h3:lang(en),
   pointer-events: none;
 }
 
-/* Risograph stipple grain overlays */
+/* Risograph stipple grain overlays (isolation keeps blend-mode children blending directly with canvas + dots) */
 .riso-grain-dark,
 .riso-grain-paper {
   position: relative;
+  isolation: isolate;
 }
 
 .riso-grain-dark::before,
@@ -144,7 +145,7 @@ h3:lang(en),
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
   background-size: 6px 6px;
 }
 
@@ -156,12 +157,6 @@ h3:lang(en),
 .riso-grain-paper::before {
   background-image: radial-gradient(rgba(24, 22, 23, 0.18) 0.6px, transparent 0.6px);
   opacity: 0.22;
-}
-
-.riso-grain-dark > *,
-.riso-grain-paper > * {
-  position: relative;
-  z-index: 1;
 }
 
 /* Hand-inked horizontal divider (filter strictly on rule bar, never on text) */

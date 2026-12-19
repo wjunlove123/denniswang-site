@@ -86,7 +86,6 @@ export default async function HomePage() {
                 aria-hidden="true"
                 width={1024}
                 height={1024}
-                loading="lazy"
                 decoding="async"
               />
             ) : null}
@@ -148,7 +147,6 @@ export default async function HomePage() {
                 aria-hidden="true"
                 width={1024}
                 height={1024}
-                loading="lazy"
                 decoding="async"
               />
             ) : null}
@@ -187,7 +185,6 @@ export default async function HomePage() {
                 aria-hidden="true"
                 width={1024}
                 height={1024}
-                loading="lazy"
                 decoding="async"
               />
             ) : null}

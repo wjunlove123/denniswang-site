@@ -25,12 +25,12 @@
 }
 
 .site-header.scrolled {
-  background: rgba(22, 20, 21, 0.96);
+  background: var(--vinyl);
   border-bottom-color: var(--rule-vinyl);
 }
 
 .site-header.is-light.scrolled {
-  background: rgba(250, 248, 245, 0.96);
+  background: var(--paper);
   color: var(--ink);
   border-bottom-color: var(--rule-paper);
 }
@@ -134,12 +134,22 @@ body.on-light .chapter-nav {
   color: var(--ink);
 }
 
+body.on-light .chapter-nav i {
+  opacity: 0.5;
+}
+
+body.on-light .chapter-nav b {
+  opacity: 0.68;
+}
+
 body.on-light .chapter-nav .is-current i {
   background: var(--red);
+  opacity: 1;
 }
 
 body.on-light .chapter-nav .is-current b {
   color: var(--red);
+  opacity: 1;
 }
 
 /* Chapter 01: Black-Vinyl Risograph Hero Index */
@@ -284,6 +294,7 @@ body.on-light .chapter-nav .is-current b {
   width: min(560px, 100%);
   transform-origin: 65% 60%;
   transition: transform 180ms ease-out;
+  mix-blend-mode: lighten;
 }
 
 .hero-illo-wrap img {
@@ -291,8 +302,6 @@ body.on-light .chapter-nav .is-current b {
   width: 100%;
   height: auto;
   border-radius: var(--radius-sm);
-  -webkit-mask-image: radial-gradient(ellipse 96% 94% at 55% 50%, #000 72%, transparent 100%);
-  mask-image: radial-gradient(ellipse 96% 94% at 55% 50%, #000 72%, transparent 100%);
 }
 
 /* Hero bottom strip */
@@ -345,8 +354,8 @@ body.on-light .chapter-nav .is-current b {
 /* Full-Screen Warm Paper Sheet Dialog */
 @keyframes sheetEnter {
   from {
-    opacity: 0;
-    transform: translateY(14px);
+    opacity: 0.98;
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -363,7 +372,7 @@ body.on-light .chapter-nav .is-current b {
   color-scheme: light;
   overflow-y: auto;
   overscroll-behavior: contain;
-  animation: sheetEnter 220ms var(--ease-out-expo) both;
+  animation: sheetEnter 180ms var(--ease-out-expo) both;
 }
 
 .sheet-overlay :focus-visible {
@@ -375,7 +384,7 @@ body.on-light .chapter-nav .is-current b {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(250, 248, 245, 0.96);
+  background: var(--paper);
 }
 
 .sheet-bar {
@@ -1262,9 +1271,13 @@ body.on-light .chapter-nav .is-current b {
   }
 
   .sheet-bar {
-    grid-template-columns: auto auto;
+    grid-template-columns: 1fr auto;
     gap: 10px;
     padding: 10px 16px;
+  }
+
+  .sheet-close {
+    justify-self: end;
   }
 
   .sheet-tabs {

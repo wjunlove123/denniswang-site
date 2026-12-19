@@ -414,6 +414,7 @@
 
   .article-reading h1 {
     font-size: 28px;
+    text-wrap: balance;
   }
 
   .reading-excerpt {
