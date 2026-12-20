@@ -29,7 +29,7 @@ export function HomeSheetShell({
   const [activeSheet, setActiveSheet] = useState<SheetSectionId | null>(
     initialSheet,
   );
-  const [litIndex, setLitIndex] = useState<SheetSectionId>('services');
+  const [litIndex, setLitIndex] = useState<SheetSectionId | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const triggerRefs = useRef<Partial<Record<SheetSectionId, HTMLButtonElement | null>>>({});
@@ -38,7 +38,7 @@ export function HomeSheetShell({
 
   const openSheet = useCallback((id: SheetSectionId) => {
     lastTriggerRef.current = id;
-    setLitIndex(id);
+    setLitIndex(null);
     setActiveSheet(id);
     if (typeof window !== 'undefined') {
       const nextHash = toSheetHash(id);
@@ -50,7 +50,7 @@ export function HomeSheetShell({
 
   const switchSheet = useCallback((id: SheetSectionId) => {
     setActiveSheet(id);
-    setLitIndex(id);
+    dialogRef.current?.scrollTo({ top: 0 });
     if (typeof window !== 'undefined') {
       const nextHash = toSheetHash(id);
       if (window.location.hash !== nextHash) {
@@ -62,6 +62,7 @@ export function HomeSheetShell({
   const closeSheet = useCallback(() => {
     const returnTo = lastTriggerRef.current;
     setActiveSheet(null);
+    setLitIndex(null);
     if (typeof window !== 'undefined') {
       if (parseSheetHash(window.location.hash)) {
         window.history.replaceState(
@@ -84,7 +85,6 @@ export function HomeSheetShell({
       setActiveSheet(parsed);
       if (parsed) {
         lastTriggerRef.current = parsed;
-        setLitIndex(parsed);
       }
     };
 
@@ -106,11 +106,7 @@ export function HomeSheetShell({
     document.body.dataset.sheetOpen = 'true';
     document.body.style.overflow = 'hidden';
 
-    const occluded = Array.from(
-      document.querySelectorAll<HTMLElement>(
-        '.site-header, .chapter-nav, .chapter',
-      ),
-    );
+    const occluded = Array.from(document.querySelectorAll<HTMLElement>('.hero'));
     const savedState = occluded.map((el) => ({
       el,
       inert: el.inert,
@@ -173,93 +169,83 @@ export function HomeSheetShell({
   return (
     <>
       <section
-        className="hero chapter dark-section riso-grain-dark"
+        className="hero riso-grain-dark"
         id="home"
         aria-labelledby="hero-title"
       >
-        <div className="hero-grid">
-          <div className="hero-left">
+        <div className="hero-content">
+          <div className="hero-hello">
             <p className="hero-greeting" lang="en">
-              hello, i&rsquo;m {profile.name}
+              hello, i&rsquo;m
             </p>
-            <p className="hero-eyebrow">
-              <span className="small-cross" aria-hidden="true">
-                +
-              </span>{' '}
-              {siteMeta.heroEyebrow}
-            </p>
-            <h1 id="hero-title" className="hero-title">
-              <span>{siteMeta.heroTitleLines[0]}</span>
-              <br />
+            <h1 id="hero-title" className="hero-name" lang="en">
+              {profile.name}
+            </h1>
+            <p className="hero-tagline">
+              <span className="hero-tagline-role" lang="en">
+                {siteMeta.footerRole}
+              </span>
+              <span className="hero-tagline-sep" aria-hidden="true">
+                ·
+              </span>
               <span>
+                {siteMeta.heroTitleLines[0]}
                 {siteMeta.heroTitleLines[1]}
                 <span className="hero-period">。</span>
               </span>
-            </h1>
-            <p className="hero-role" lang="en">
-              {siteMeta.heroRole}
             </p>
-
-            <nav className="hero-index" aria-label="快捷分栏目录">
-              <ul>
-                {sheetSections.map((section) => {
-                  const isLit = litIndex === section.id;
-                  return (
-                    <li key={section.id}>
-                      <button
-                        ref={(el) => {
-                          triggerRefs.current[section.id] = el;
-                        }}
-                        type="button"
-                        className={
-                          isLit ? 'hero-index-btn is-lit' : 'hero-index-btn'
-                        }
-                        onMouseEnter={() => setLitIndex(section.id)}
-                        onFocus={() => setLitIndex(section.id)}
-                        onClick={() => openSheet(section.id)}
-                      >
-                        <span className="hero-numeral" lang="en" aria-hidden="true">
-                          {section.numeral}
-                        </span>
-                        <span className="hero-index-label">{section.label}</span>
-                        <span className="hero-index-arrow" aria-hidden="true">
-                          ↗
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
           </div>
 
-          <div className="hero-right">
-            <div className="hero-illo-wrap">
-              <img
-                src="/assets/riso/hero-desk-lamp.png"
-                alt="深夜值班台灯与复古示波器终端孔版油印插画"
-                width={1152}
-                height={864}
-                decoding="async"
-                fetchPriority="high"
-              />
-            </div>
-          </div>
+          <nav
+            className={litIndex ? 'hero-index has-lit' : 'hero-index'}
+            aria-label="页面目录"
+            onMouseLeave={() => setLitIndex(null)}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                setLitIndex(null);
+              }
+            }}
+          >
+            <ul>
+              {sheetSections.map((section) => {
+                const isLit = litIndex === section.id;
+                return (
+                  <li key={section.id}>
+                    <button
+                      ref={(el) => {
+                        triggerRefs.current[section.id] = el;
+                      }}
+                      type="button"
+                      className={
+                        isLit ? 'hero-index-btn is-lit' : 'hero-index-btn'
+                      }
+                      onMouseEnter={() => setLitIndex(section.id)}
+                      onFocus={() => setLitIndex(section.id)}
+                      onClick={() => openSheet(section.id)}
+                    >
+                      <span className="hero-numeral" lang="en" aria-hidden="true">
+                        {section.numeral}
+                      </span>
+                      <span className="hero-index-label">{section.label}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
         </div>
 
-        <div className="hero-bottom">
-          <a className="scroll-link" href="#services">
-            <span className="scroll-line" aria-hidden="true" />
-            向下浏览完整六章 <span aria-hidden="true">↓</span>
-          </a>
-          <p className="hero-topics">
-            {siteMeta.heroFooterTopics.map((topic, index) => (
-              <span key={topic}>
-                {index > 0 ? <span className="hero-topic-sep">·</span> : null}
-                {topic}
-              </span>
-            ))}
-          </p>
+        <div className="hero-scene" aria-hidden="true">
+          <div className="hero-illo-wrap">
+            <img
+              src="/assets/riso/hero-desk-lamp.png"
+              alt=""
+              width={1152}
+              height={864}
+              decoding="async"
+              fetchPriority="high"
+            />
+          </div>
         </div>
       </section>
 

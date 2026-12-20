@@ -182,7 +182,7 @@ export function SectionBodyById({
           {notes.length
             ? notes.map((entry) => <ArticleEntry key={entry.slug} entry={entry} />)
             : notePlaceholders.map((item, index) => (
-                <div className="note-placeholder riso-dashed" key={item.title}>
+                <div className="note-placeholder" key={item.title}>
                   <span className="entry-index" aria-hidden="true">
                     {String(index + 1).padStart(2, '0')}
                   </span>
@@ -215,7 +215,9 @@ export function SectionBodyById({
                 <br />
                 或让系统运行得更稳？
               </p>
-              <p className="contact-invitation">欢迎交流问题，也欢迎交流想法。</p>
+              <p className="contact-invitation">
+                欢迎交流问题，也欢迎交流想法。{siteMeta.footerNote}
+              </p>
               <div
                 id={isPage ? 'contact-methods' : undefined}
                 className="contact-methods"

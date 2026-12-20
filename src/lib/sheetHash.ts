@@ -8,6 +8,7 @@ const VALID_SHEET_IDS = new Set<SheetSectionId>([
   'contact',
 ]);
 
+const BARE_HASH_RE = /^#([a-z]+)$/;
 const SHEET_HASH_RE = /^#sheet\/([a-z]+)$/;
 
 export function isValidSheetId(value: string): value is SheetSectionId {
@@ -15,12 +16,12 @@ export function isValidSheetId(value: string): value is SheetSectionId {
 }
 
 export function parseSheetHash(hash: string): SheetSectionId | null {
-  const match = SHEET_HASH_RE.exec(hash);
+  const match = BARE_HASH_RE.exec(hash) ?? SHEET_HASH_RE.exec(hash);
   if (!match) return null;
   const candidate = match[1];
   return isValidSheetId(candidate) ? candidate : null;
 }
 
 export function toSheetHash(id: SheetSectionId): string {
-  return `#sheet/${id}`;
+  return `#${id}`;
 }

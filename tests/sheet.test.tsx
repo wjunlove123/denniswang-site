@@ -18,66 +18,79 @@ const sampleDaily: ArticleSummary[] = [
   },
 ];
 
-describe('Task 4: sheet hash helper and hero full-screen paper sheet shell', () => {
-  it('parses only strict #sheet/<validId> hashes and leaves native anchors alone', () => {
+describe('pure single-screen cover, bare hash routing, and sheet dialog', () => {
+  it('parses both bare #<validId> and legacy #sheet/<validId> hashes cleanly', () => {
+    expect(parseSheetHash('#services')).toBe('services');
+    expect(parseSheetHash('#practice')).toBe('practice');
+    expect(parseSheetHash('#opensource')).toBe('opensource');
+    expect(parseSheetHash('#notes')).toBe('notes');
+    expect(parseSheetHash('#contact')).toBe('contact');
+
     expect(parseSheetHash('#sheet/services')).toBe('services');
     expect(parseSheetHash('#sheet/practice')).toBe('practice');
     expect(parseSheetHash('#sheet/opensource')).toBe('opensource');
     expect(parseSheetHash('#sheet/notes')).toBe('notes');
     expect(parseSheetHash('#sheet/contact')).toBe('contact');
 
-    expect(parseSheetHash('#opensource')).toBeNull();
-    expect(parseSheetHash('#notes')).toBeNull();
-    expect(parseSheetHash('#services')).toBeNull();
+    expect(parseSheetHash('#home')).toBeNull();
+    expect(parseSheetHash('#unknown')).toBeNull();
     expect(parseSheetHash('#sheet/unknown')).toBeNull();
     expect(parseSheetHash('#sheet/')).toBeNull();
     expect(parseSheetHash('#sheet/practice/extra')).toBeNull();
     expect(parseSheetHash('')).toBeNull();
 
-    expect(toSheetHash('practice')).toBe('#sheet/practice');
+    expect(toSheetHash('practice')).toBe('#practice');
+    expect(toSheetHash('opensource')).toBe('#opensource');
     expect(isValidSheetId('notes')).toBe(true);
     expect(isValidSheetId('home')).toBe(false);
   });
 
-  it('renders the black-vinyl hero index with closed sheet by default', () => {
+  it('renders a calm single-screen black-vinyl cover at rest with no forced red pill or scroll strip', () => {
     const html = renderToStaticMarkup(
       <HomeSheetShell daily={sampleDaily} notes={[]} />,
     );
 
     expect(html).toContain('id="home"');
-    expect(html).toContain('让系统从容运行，');
-    expect(html).toContain('让 AI 真正落地<span class="hero-period">。</span>');
+    expect(html).toContain('hello, i’m');
+    expect(html).toContain('>Dennis<');
+    expect(html).toContain('让系统从容运行，让 AI 真正落地<span class="hero-period">。</span>');
     expect(html).toContain('/assets/riso/hero-desk-lamp.png');
-    expect(html).not.toContain('>DENNIS<');
-    expect(html).not.toContain('hero-statement');
 
-    const indexButtons = html.match(/class="hero-index-btn/g) ?? [];
+    const indexButtons = html.match(/hero-index-btn/g) ?? [];
     expect(indexButtons).toHaveLength(5);
-    expect(html).toContain('href="#services"');
-    expect(html).toContain('向下浏览完整六章');
+    expect(html).not.toContain('is-lit');
+    expect(html).not.toContain('向下浏览完整六章');
     expect(html).not.toContain('role="dialog"');
   });
 
-  it('renders the warm-paper full-screen sheet dialog when initialSheet is provided', () => {
-    const html = renderToStaticMarkup(
-      <HomeSheetShell
-        daily={sampleDaily}
-        notes={[]}
-        initialSheet="practice"
-      />,
-    );
+  it('renders the warm-paper full-screen sheet dialog for every section ID', () => {
+    const cases: Array<{ id: 'services' | 'practice' | 'opensource' | 'notes' | 'contact'; marker: string }> = [
+      { id: 'services', marker: 'AI 工程与智能运维' },
+      { id: 'practice', marker: 'RiskHub' },
+      { id: 'opensource', marker: '从告警到根因：开源 SRE 工具链' },
+      { id: 'notes', marker: 'AI 工程手记' },
+      { id: 'contact', marker: 'https://github.com/wjunlove123' },
+    ];
 
-    expect(html).toContain('role="dialog"');
-    expect(html).toContain('aria-modal="true"');
-    expect(html).toContain('aria-labelledby="sheet-practice-title"');
-    expect(html).toContain('class="sheet-bar"');
-    expect(html).toContain('aria-pressed="true"');
-    expect(html).toContain('/assets/riso/spot-practice.png');
-    expect(html).toContain('RiskHub');
-    expect(html).toContain('返回封面');
+    for (const item of cases) {
+      const html = renderToStaticMarkup(
+        <HomeSheetShell
+          daily={sampleDaily}
+          notes={[]}
+          initialSheet={item.id}
+        />,
+      );
 
-    expect(html).not.toContain('id="practice"');
-    expect(html).not.toContain('id="case-list"');
+      expect(html).toContain('role="dialog"');
+      expect(html).toContain('aria-modal="true"');
+      expect(html).toContain(`aria-labelledby="sheet-${item.id}-title"`);
+      expect(html).toContain('class="sheet-bar"');
+      expect(html).toContain('aria-pressed="true"');
+      expect(html).toContain(`/assets/riso/spot-${item.id}.png`);
+      expect(html).toContain(item.marker);
+      expect(html).toContain('返回封面');
+      expect(html).not.toContain(`id="${item.id}"`);
+    }
   });
 
   it('computes Tab / Shift+Tab focus wrap targets strictly inside the sheet dialog', () => {
