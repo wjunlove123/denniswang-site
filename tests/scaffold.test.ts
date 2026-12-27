@@ -121,24 +121,47 @@ describe('Task 1: scaffold, site config, assets, and migrated daily article', ()
     }
   });
 
-  it('configures Next.js standalone output, non-root Dockerfile, and .dockerignore for Cloud Run', () => {
+  it('configures standard Next.js start and .gcloudignore for Cloud Run Starter Tier', () => {
     const nextConfig = readFileSync(resolve(root, 'next.config.ts'), 'utf8');
-    expect(nextConfig).toContain("output: 'standalone'");
+    expect(nextConfig).not.toContain("output: 'standalone'");
+    expect(nextConfig).toContain('unoptimized: true');
 
-    const dockerfilePath = resolve(root, 'Dockerfile');
-    expect(existsSync(dockerfilePath), 'Missing Dockerfile').toBe(true);
-    const dockerfile = readFileSync(dockerfilePath, 'utf8');
-    expect(dockerfile).toContain('FROM node:22-alpine');
-    expect(dockerfile).toContain('HOSTNAME="0.0.0.0"');
-    expect(dockerfile).toContain('PORT=8080');
-    expect(dockerfile).toContain('USER nextjs');
-    expect(dockerfile).toContain('CMD ["node", "server.js"]');
+    expect(existsSync(resolve(root, 'Dockerfile'))).toBe(false);
+    expect(existsSync(resolve(root, '.dockerignore'))).toBe(false);
 
-    const dockerignorePath = resolve(root, '.dockerignore');
-    expect(existsSync(dockerignorePath), 'Missing .dockerignore').toBe(true);
-    const dockerignore = readFileSync(dockerignorePath, 'utf8');
-    for (const entry of ['.env*', '.git', 'node_modules', '.next']) {
-      expect(dockerignore).toContain(entry);
+    const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8')) as {
+      engines?: { node?: string };
+      scripts?: { start?: string };
+    };
+    expect(pkg.scripts?.start).toBe('next start');
+    expect(pkg.engines?.node).toBe('>=22.0.0');
+
+    const gcloudignorePath = resolve(root, '.gcloudignore');
+    expect(existsSync(gcloudignorePath), 'Missing .gcloudignore').toBe(true);
+    const gcloudignore = readFileSync(gcloudignorePath, 'utf8');
+    const lines = gcloudignore
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter((line) => line.length > 0 && !line.startsWith('#'));
+
+    expect(gcloudignore).not.toContain('#!include:.gitignore');
+    expect(lines).not.toContain('node_modules');
+    expect(lines).not.toContain('node_modules/');
+    expect(lines).not.toContain('.next');
+    expect(lines).not.toContain('.next/');
+
+    for (const entry of [
+      '.git/',
+      '.env*',
+      '.vercel/',
+      '.superpowers/',
+      '.next/cache/',
+      '.next/dev/',
+      'coverage/',
+      'docs/',
+      'tests/',
+    ]) {
+      expect(lines).toContain(entry);
     }
   });
 });

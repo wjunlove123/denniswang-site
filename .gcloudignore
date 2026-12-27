@@ -1,0 +1,18 @@
+# Cloud Run Starter Tier (--no-build --run-upload) upload filter.
+# Intentionally does NOT include .gitignore so pre-built .next/ and node_modules/ are uploaded.
+.gcloudignore
+.git/
+.gitignore
+.env*
+.vercel/
+.superpowers/
+.next/cache/
+.next/dev/
+coverage/
+docs/
+tests/
+scripts/
+*.tsbuildinfo
+.DS_Store
+README*.md
+AGENTS.md
