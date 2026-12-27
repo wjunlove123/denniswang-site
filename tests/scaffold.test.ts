@@ -120,4 +120,25 @@ describe('Task 1: scaffold, site config, assets, and migrated daily article', ()
       expect(en).toContain(token);
     }
   });
+
+  it('configures Next.js standalone output, non-root Dockerfile, and .dockerignore for Cloud Run', () => {
+    const nextConfig = readFileSync(resolve(root, 'next.config.ts'), 'utf8');
+    expect(nextConfig).toContain("output: 'standalone'");
+
+    const dockerfilePath = resolve(root, 'Dockerfile');
+    expect(existsSync(dockerfilePath), 'Missing Dockerfile').toBe(true);
+    const dockerfile = readFileSync(dockerfilePath, 'utf8');
+    expect(dockerfile).toContain('FROM node:22-alpine');
+    expect(dockerfile).toContain('HOSTNAME="0.0.0.0"');
+    expect(dockerfile).toContain('PORT=8080');
+    expect(dockerfile).toContain('USER nextjs');
+    expect(dockerfile).toContain('CMD ["node", "server.js"]');
+
+    const dockerignorePath = resolve(root, '.dockerignore');
+    expect(existsSync(dockerignorePath), 'Missing .dockerignore').toBe(true);
+    const dockerignore = readFileSync(dockerignorePath, 'utf8');
+    for (const entry of ['.env*', '.git', 'node_modules', '.next']) {
+      expect(dockerignore).toContain(entry);
+    }
+  });
 });
