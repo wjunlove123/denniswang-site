@@ -18,7 +18,8 @@ describe('pure single-screen Risograph cover and 404 page', () => {
     expect(html).toContain('我能做什么');
     expect(html).toContain('实践案例');
     expect(html).toContain('SRE 开源日报');
-    expect(html).toContain('技术笔记');
+    expect(html).toContain('认知笔记');
+    expect(html).not.toContain('技术笔记');
     expect(html).toContain('聊聊合作');
 
     expect(html).not.toContain('site-header');
@@ -42,5 +43,7 @@ describe('pure single-screen Risograph cover and 404 page', () => {
     expect(html).toContain('404');
     expect(html).toContain('href="/"');
     expect(html).toContain('返回首页');
+    expect(html).toContain('认知笔记 ↗');
+    expect(html).not.toContain('技术笔记');
   });
 });

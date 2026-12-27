@@ -39,6 +39,7 @@ describe('Task 3: content loader and collection index', () => {
     );
     const ok = await getAllArticles(root);
     expect(ok.notes[0]?.date).toBe('2026-11-01');
+    expect(ok.notes[0]?.category).toBe('认知笔记');
 
     writeFileSync(
       join(root, 'notes', '2026-02-30-bad-date.md'),
@@ -135,7 +136,11 @@ describe('Task 3: content loader and collection index', () => {
   it('loads the migrated real SRE daily article with 13 TOC entries and valid local assets', async () => {
     const all = await getAllArticles();
     expect(all.daily.length).toBeGreaterThanOrEqual(1);
-    expect(all.notes).toEqual([]);
+    expect(Array.isArray(all.notes)).toBe(true);
+    for (const note of all.notes) {
+      expect(note.slug.length).toBeGreaterThan(0);
+      expect(note.title.length).toBeGreaterThan(0);
+    }
 
     const migrated = await getArticleBySlug('2026-11-01-sre-alert-to-root-cause');
     expect(migrated).not.toBeNull();

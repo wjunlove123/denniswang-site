@@ -83,7 +83,7 @@ export const chapters: ChapterNavItem[] = [
   { id: 'services', number: '02', label: '我能做什么' },
   { id: 'practice', number: '03', label: '实践' },
   { id: 'opensource', number: '04', label: '开源日报' },
-  { id: 'notes', number: '05', label: '笔记' },
+  { id: 'notes', number: '05', label: '认知笔记' },
   { id: 'contact', number: '06', label: '联系' },
 ];
 
@@ -183,10 +183,10 @@ export const sheetSections: SheetSectionMeta[] = [
   {
     id: 'notes',
     numeral: 'iv',
-    label: '技术笔记',
+    label: '认知笔记',
     tabLabel: '笔记',
     indexLabel: '05 / FIELD NOTES',
-    title: '技术笔记',
+    title: '认知笔记',
     lede: '写给自己，也分享给同行。',
     illustration: '/assets/riso/spot-notes.png',
     illustrationAlt: '孔版油印网格手账与钢笔插画',

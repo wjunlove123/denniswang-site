@@ -41,7 +41,7 @@ const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 function defaultCategory(collection: Collection): string {
-  return collection === 'daily' ? 'SRE 开源日报' : '技术笔记';
+  return collection === 'daily' ? 'SRE 开源日报' : '认知笔记';
 }
 
 function parseValidDate(raw: unknown, rawMatter: string, filePath: string): string {

@@ -23,7 +23,7 @@ const sampleNote: ArticleSummary[] = [
     collection: 'notes',
     title: 'Agent 工具调用评估笔记',
     date: '2026-12-03',
-    category: '技术笔记',
+    category: '认知笔记',
     excerpt: '记录如何建立可回归的告警分诊评测集。',
     cover: null,
     readingMinutes: 4,
@@ -116,7 +116,7 @@ describe('Task 3: shared stateless section views', () => {
         />,
       );
       expect(notesPopulatedHtml).toContain('/articles/sample-note');
-      expect(notesPopulatedHtml).toContain('技术笔记 / 2026/12/03');
+      expect(notesPopulatedHtml).toContain('认知笔记 / 2026/12/03');
 
       const contactHtml = renderToStaticMarkup(
         <SectionBodyById
